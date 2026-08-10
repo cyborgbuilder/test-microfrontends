@@ -1,0 +1,8 @@
+{
+  "extends": "@corporate/config-typescript/base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["dom", "dom.iterable", "esnext"]
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

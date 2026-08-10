@@ -1,0 +1,42 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["pnpm-lock.yaml"],
+  "globalPassThroughEnv": [
+    "CI",
+    "MFE_DEBUG",
+    "MFE_DISABLE_LOCAL_PROXY_REWRITE",
+    "NEXT_TELEMETRY_DISABLED",
+    "NEXT_PUBLIC_VERCEL_OBSERVABILITY_BASEPATH",
+    "ROUTE_OBSERVABILITY_TO_THIS_PROJECT",
+    "VERCEL",
+    "VERCEL_AUTOMATION_BYPASS_SECRET",
+    "VERCEL_ENV",
+    "VERCEL_PROJECT_PRODUCTION_URL",
+    "VERCEL_TARGET_ENV",
+    "VERCEL_URL"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"],
+      "env": ["NEXT_PUBLIC_*"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "lint": {
+      "dependsOn": ["^lint"],
+      "outputs": []
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"],
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["^test"],
+      "outputs": []
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "@corporate/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@vercel/microfrontends": ">=2.4.0",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0"
+  },
+  "devDependencies": {
+    "@corporate/config-eslint": "workspace:*",
+    "@corporate/config-typescript": "workspace:*",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.3",
+    "@vercel/microfrontends": "2.4.0",
+    "eslint": "9.39.5",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "typescript": "5.9.3"
+  }
+}

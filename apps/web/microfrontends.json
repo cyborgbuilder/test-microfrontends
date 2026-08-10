@@ -1,0 +1,31 @@
+{
+  "$schema": "https://openapi.vercel.sh/microfrontends.json",
+  "applications": {
+    "corporate-poc-web": {
+      "development": {
+        "local": 3000,
+        "fallback": "https://corporate-poc-web.vercel.app"
+      }
+    },
+    "corporate-poc-careers": {
+      "development": {
+        "local": 3001,
+        "fallback": "https://corporate-poc-careers.vercel.app"
+      },
+      "routing": [
+        {
+          "group": "careers",
+          "paths": [
+            "/careers",
+            "/careers/:path*",
+            "/careers-assets/:path*",
+            "/api/careers/:path*"
+          ]
+        }
+      ]
+    }
+  },
+  "options": {
+    "localProxyPort": 3024
+  }
+}
